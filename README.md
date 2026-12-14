@@ -2,7 +2,16 @@
 
 A native macOS app for managing your own WireGuard tunnels. Import a configuration, connect from the menu bar, and see when your peers last responded. Peerwerk uses SwiftUI, Apple’s Network Extension framework and WireGuardKit with wireguard-go. It runs on macOS 14 or later and includes English and German.
 
-**Development status** · This repository contains source code. No binary is published here. The direct distribution workflow below produces a local ZIP after Apple approves the build. Bring your own WireGuard server or configuration. Peerwerk provides no servers, accounts or subscription.
+**[Download Peerwerk for macOS](https://github.com/crahles/peerwerk/releases/latest)** · The signed and notarized app runs on Apple silicon and Intel Macs with macOS 14 or later. Bring your own WireGuard configuration. Peerwerk provides no servers, accounts or subscription.
+
+## Install Peerwerk
+
+1. Download the file ending in `-macOS.zip` from the [latest release](https://github.com/crahles/peerwerk/releases/latest). To check the download, save the matching `.sha256` file in the same folder and run `shasum -a 256 -c <checksum-file>` there, replacing `<checksum-file>` with its filename.
+2. Extract the ZIP, move **Peerwerk.app** to **Applications** and open it. No developer account or build tools are required.
+3. Press **⌘O** to import a WireGuard configuration. Review the settings and click **Save**. Approve Peerwerk’s network extension and the macOS VPN configuration when prompted. If you dismiss the extension prompt, choose **Open System Settings** in the editor.
+4. Choose **Connect** in Peerwerk or from its menu bar shield. Check for a recent handshake after sending traffic through the tunnel.
+
+## Build from source
 
 | What you want to do | What you need | Start here |
 | --- | --- | --- |

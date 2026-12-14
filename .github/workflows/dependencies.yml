@@ -1,0 +1,52 @@
+name: Dependency checks
+
+on:
+  schedule:
+    - cron: '17 6 * * 2'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependencies-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event.repository.private == false
+    runs-on: macos-latest
+    timeout-minutes: 25
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .tool-versions
+          cache: false
+      - name: Validate the pinned source and build the Go bridge
+        run: Scripts/prepare.sh
+      - name: Check both Go architectures for known vulnerabilities
+        run: Scripts/check-dependencies.sh scan
+      - name: Run Swift and Go tests
+        run: |
+          swift test
+          cd Backend
+          go vet ./...
+          go test -race -count=1 ./...
+      - name: Compile both unsigned universal app variants
+        run: |
+          for scheme in Peerwerk PeerwerkDirect; do
+            xcodebuild -quiet -project Peerwerk.xcodeproj -scheme "$scheme" \
+              -configuration Release -destination 'generic/platform=macOS' \
+              -derivedDataPath ".build/$scheme" CODE_SIGNING_ALLOWED=NO build
+          done
+      - name: Check upstream releases and pinned revisions
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: Scripts/check-dependencies.sh versions

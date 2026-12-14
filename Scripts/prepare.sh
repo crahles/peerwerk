@@ -1,25 +1,21 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p .deps
-revision=2fec12a6e1f6e3460b6ee483aa00ad29cddadab1
-kit=.deps/wireguard-apple
-if [[ ! -d "$kit/.git" ]]; then
-    git clone --no-checkout https://github.com/WireGuard/wireguard-apple.git "$kit"
-    git -C "$kit" checkout --detach "$revision"
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+export GOTOOLCHAIN=local
+required=$(awk '$1 == "golang" {print $2}' .tool-versions)
+if [[ "$(go env GOVERSION)" != "go$required" ]]; then
+    echo "Peerwerk builds require Go $required. Install it or run mise install in the project root." >&2
+    exit 1
 fi
-[[ "$(git -C "$kit" rev-parse HEAD)" == "$revision" ]] || { echo "Check WireGuardKit revision in $kit" >&2; exit 1; }
-
-for patch in "$PWD"/Scripts/{WireGuardKit,PeerRecovery}.patch; do
-    if ! git -C "$kit" apply --reverse --check "$patch" 2>/dev/null; then
-        git -C "$kit" apply "$patch"
-    fi
-done
+Scripts/wireguard-kit.sh
 
 export GOMODCACHE="$PWD/.deps/mod" GOCACHE="$PWD/.deps/gocache"
 export MACOSX_DEPLOYMENT_TARGET=14.0 CGO_ENABLED=1 GOOS=darwin
-export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+export SDKROOT
 cd Backend
+go mod verify
 archives=()
 for arch in arm64 x86_64; do
     if [[ "$arch" == arm64 ]]; then export GOARCH=arm64; else export GOARCH=amd64; fi

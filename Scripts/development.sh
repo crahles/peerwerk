@@ -2,13 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
-archive=.deps/libwg-go.a
-for input in Backend/{api-apple.go,go.mod,go.sum} Scripts/{prepare.sh,WireGuardKit.patch,PeerRecovery.patch}; do
-    if [[ ! -f "$archive" || ! -d .deps/wireguard-apple/.git || "$input" -nt "$archive" ]]; then
-        Scripts/prepare.sh
-        break
-    fi
-done
+# Go caches unchanged inputs. Always check the pinned toolchain and patched source.
+Scripts/prepare.sh
 
 # Use existing development profiles. Register a new Mac explicitly in Xcode first.
 xcodebuild -project Peerwerk.xcodeproj -scheme Peerwerk -configuration Release \

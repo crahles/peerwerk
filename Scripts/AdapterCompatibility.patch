@@ -1,0 +1,7 @@
+--- a/Sources/WireGuardKit/WireGuardAdapter.swift
++++ b/Sources/WireGuardKit/WireGuardAdapter.swift
+@@ -177,3 +177,3 @@
+     public func start(tunnelConfiguration: TunnelConfiguration, completionHandler: @escaping (WireGuardAdapterError?) -> Void) {
+-        workQueue.async {
++        workQueue.async { [self] in
+             guard case .stopped = self.state else {

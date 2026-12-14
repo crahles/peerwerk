@@ -7,7 +7,7 @@ A native macOS app for managing your own WireGuard tunnels. Import a configurati
 | What you want to do | What you need | Start here |
 | --- | --- | --- |
 | Create, import, edit and export profiles locally | Xcode 16 or newer | [Standalone editor](#try-the-editor) |
-| Connect a real tunnel and use the menu bar | Xcode, Go 1.26 or newer, an Apple development team and compatible profiles | [VPN app](#run-the-vpn-app) |
+| Connect a real tunnel and use the menu bar | Xcode, Go 1.27.5, an Apple development team and compatible profiles | [VPN app](#run-the-vpn-app) |
 | Run Swift tests without installing a VPN | Xcode and Swift Package Manager | [Build and test](#build-and-test) |
 
 ## Get the source
@@ -73,7 +73,7 @@ Supported interface settings include PrivateKey, Address, DNS servers and search
 
 ## Run the VPN app
 
-Use full Xcode 16 or newer and Go 1.26 or newer. The first preparation needs network access. Copy the example signing settings once and replace the placeholders in the ignored local file before opening Xcode.
+Use full Xcode and the Go version in [`.tool-versions`](.tool-versions). The release toolchain was tested with Xcode 27.3 and Go 1.27.5. If you use mise, run `mise install` from the repository root first. The first preparation needs network access. Copy the example signing settings once and replace the placeholders in the ignored local file before opening Xcode.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
@@ -84,7 +84,7 @@ open -e Config/Local.xcconfig
 open Peerwerk.xcodeproj
 ```
 
-If Go is installed through mise without a default version, select a compatible version, for example `mise exec go@1.26 -- Scripts/prepare.sh`. The script downloads the pinned source into `.deps`, applies the compatibility and peer recovery patches, and builds the Go library for Apple silicon and Intel. Rerun after changing the backend, dependencies or patches. A SwiftPM build alone produces the editor.
+The preparation script downloads the pinned source into `.deps`, verifies it with the local compatibility and peer recovery patches applied, and builds the Go library for Apple silicon and Intel. With mise you can also use `mise exec -- Scripts/prepare.sh`. Rerun after changing the backend, dependencies or patches. A SwiftPM build alone produces the editor.
 
 1. Set `DEVELOPMENT_TEAM` and a unique `PEERWERK_ID` in `Config/Local.xcconfig`. Both targets inherit these settings. Keep personal identifiers, credentials and signing files out of the committed project.
 2. Automatic signing is enabled. With a team selected and the required account permissions, Xcode can create provisioning profiles for the base ID and its `.Tunnel` extension. Both targets require App Sandbox, Network Extensions → Packet Tunnel and Keychain Sharing with the same `$(AppIdentifierPrefix)$(PEERWERK_ID).profiles` group. Keep the existing entitlements.
@@ -136,6 +136,22 @@ xcodebuild -project Peerwerk.xcodeproj -scheme Peerwerk -configuration Release \
 ```
 
 The last command checks compilation and embedding only. An unsigned build cannot activate a VPN. The Go test connects two real WireGuard engines through in-memory packet interfaces and transports, simulates a failed endpoint and verifies a fresh handshake and bidirectional traffic after recovery. Signed integration checks are in [APP_REVIEW.md](APP_REVIEW.md).
+
+## Dependency maintenance
+
+Peerwerk uses the [official WireGuard Apple adapter](https://github.com/WireGuard/wireguard-apple) at the revision in [WireGuardKit.revision](Scripts/WireGuardKit.revision). Its last upstream release was in February 2023 when this integration was reviewed. We build the [Go engine](https://git.zx2c4.com/wireguard-go/) separately using [Backend/go.mod](Backend/go.mod). The old Go manifest inside the Apple checkout is excluded from the build.
+
+Dependabot checks Go modules and GitHub Actions weekly. Security updates require review before merging. [Dependency checks](.github/workflows/dependencies.yml) run on pushes to main and pull requests using a standard GitHub-hosted macOS runner for this public repository. They run tests, scan the Go backend for both CPU architectures and compile both unsigned app variants. They need no signing credentials.
+
+The Tuesday run and manual dispatch also compare the pinned Go toolchain, vulnerability scanner, WireGuardKit, wireguard-go and macOS Go dependencies with upstream. A mismatch fails that check so a maintainer can evaluate the change. Run the same checks locally with Xcode selected.
+
+```sh
+Scripts/prepare.sh
+Scripts/check-dependencies.sh scan
+Scripts/check-dependencies.sh versions
+```
+
+When updating WireGuardKit, review upstream changes against [network settings and SDK compatibility](Scripts/WireGuardKit.patch), [peer recovery](Scripts/PeerRecovery.patch) and [Swift capture semantics](Scripts/AdapterCompatibility.patch). Move the old `.deps/wireguard-apple` checkout aside before changing revisions. The preparation step rejects unexpected tracked changes and extra package sources. Run both builds and test a real tunnel before distributing a new release. For Go updates, change the project pin, reinstall the toolchain and rebuild the archive. Keep the minimum module language version separate from the release compiler pin.
 
 ## Add a language
 

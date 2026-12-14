@@ -6,7 +6,7 @@ ENABLE_HARDENED_RUNTIME = YES
 SDKROOT = macosx
 SUPPORTED_PLATFORMS = macosx
 MARKETING_VERSION = 0.1.0
-CURRENT_PROJECT_VERSION = 1
+CURRENT_PROJECT_VERSION = 2
 
 // Signing overrides stay on the developer’s Mac.
 #include? "Local.xcconfig"

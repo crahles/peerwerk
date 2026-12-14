@@ -1,6 +1,9 @@
 import SwiftUI
 import NetworkExtension
 import Combine
+#if DIRECT_DISTRIBUTION
+import SystemExtensions
+#endif
 
 @MainActor
 final class TunnelStore: ObservableObject {
@@ -25,14 +28,8 @@ final class TunnelStore: ObservableObject {
     private var managers: [UUID: NETunnelProviderManager] = [:]
     private var subscriptions = Set<AnyCancellable>()
     #if DIRECT_DISTRIBUTION
-    private let activation = SystemTunnelActivation()
+    let activation = SystemTunnelActivation { OSSystemExtensionManager.shared.submitRequest($0) }
     private var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".SystemTunnel" }
-
-    private func activateProvider() async throws {
-        try await activation.activate(providerID) { [weak self] in
-            self?.problem = AppLanguage.current.text("Allow the Peerwerk network extension in System Settings to continue.")
-        }
-    }
     #else
     private var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".Tunnel" }
     #endif
@@ -196,7 +193,10 @@ final class TunnelStore: ObservableObject {
         endSession(profile.id)
         #if !EDITOR_ONLY
         #if DIRECT_DISTRIBUTION
-        try await activateProvider()
+        try await activation.activate(providerID)
+        guard status(profile.id).isIdle else {
+            throw ProfileError("Wait for the tunnel to disconnect before saving.")
+        }
         #endif
         let manager = managers[profile.id] ?? NETunnelProviderManager()
         let oldProtocol = manager.protocolConfiguration as? NETunnelProviderProtocol
@@ -270,7 +270,7 @@ final class TunnelStore: ObservableObject {
             }
             do {
                 #if DIRECT_DISTRIBUTION
-                try await activateProvider()
+                try await activation.activate(providerID)
                 #endif
                 try await manager.loadFromPreferences()
                 guard canStart() else { return }
@@ -281,6 +281,8 @@ final class TunnelStore: ObservableObject {
                 }
                 guard canStart() else { return }
                 try start(manager)
+            } catch is CancellationError {
+                return
             } catch { problem = error.localizedDescription }
         }
     }
@@ -370,10 +372,12 @@ final class TunnelStore: ObservableObject {
             }
             do {
                 #if DIRECT_DISTRIBUTION
-                try await self.activateProvider()
+                try await self.activation.activate(self.providerID)
                 guard self.canReconnect(id), !Task.isCancelled else { return }
                 #endif
                 try self.start(manager)
+            } catch is CancellationError {
+                self.endSession(id)
             } catch {
                 self.scheduleReconnect(id, after: error)
             }

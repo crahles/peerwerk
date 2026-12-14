@@ -69,6 +69,9 @@ struct TunnelMenu: View {
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
+        #if DIRECT_DISTRIBUTION
+        ExtensionMenuAction(activation: store.activation, showWindow: showWindow)
+        #endif
         if store.problem != nil {
             Button(language.text("View Tunnel Error…"), systemImage: "exclamationmark.triangle", action: showWindow)
             Divider()
@@ -111,3 +114,18 @@ struct TunnelMenu: View {
         NSApplication.shared.activate()
     }
 }
+
+#if DIRECT_DISTRIBUTION
+private struct ExtensionMenuAction: View {
+    @Environment(\.appLanguage) private var language
+    @ObservedObject var activation: SystemTunnelActivation
+    let showWindow: () -> Void
+
+    var body: some View {
+        if activation.phase != .idle {
+            Button(language.text("View Network Extension Request…"), systemImage: "lock.shield", action: showWindow)
+            Divider()
+        }
+    }
+}
+#endif

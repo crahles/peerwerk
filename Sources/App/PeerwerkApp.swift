@@ -171,6 +171,13 @@ struct Library: View {
                         .environmentObject(store)
                 }
             }
+            #if DIRECT_DISTRIBUTION
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if draft == nil {
+                    ExtensionApprovalView(activation: store.activation).padding(.horizontal)
+                }
+            }
+            #endif
             .navigationTitle(store.selected?.name ?? "Peerwerk")
             #if !EDITOR_ONLY
             .toolbar {

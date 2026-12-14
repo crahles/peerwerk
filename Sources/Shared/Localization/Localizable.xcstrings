@@ -91,6 +91,28 @@
         }
       }
     },
+    "Activating the network extension…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkerweiterung wird aktiviert…"
+          }
+        }
+      }
+    },
+    "Activation timed out. Check the Peerwerk network extension in System Settings and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aktivierung hat zu lange gedauert. Prüfe die Peerwerk-Netzwerkerweiterung in den Systemeinstellungen und versuche es erneut."
+          }
+        }
+      }
+    },
     "Add Peer" : {
       "localizations" : {
         "de" : {
@@ -147,17 +169,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adressen"
-          }
-        }
-      }
-    },
-    "Allow the Peerwerk network extension in System Settings to continue." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaube die Peerwerk-Netzwerkerweiterung in den Systemeinstellungen, um fortzufahren."
           }
         }
       }
@@ -674,6 +685,28 @@
         }
       }
     },
+    "In General → Login Items & Extensions, open Peerwerk under Extensions and turn on its network extension." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne unter „Allgemein“ → „Anmeldeobjekte & Erweiterungen“ im Bereich „Erweiterungen“ den Eintrag „Peerwerk“ und aktiviere die Netzwerkerweiterung."
+          }
+        }
+      }
+    },
+    "In Privacy & Security, allow the system software from Peerwerk." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube unter „Datenschutz & Sicherheit“ die Systemsoftware von Peerwerk."
+          }
+        }
+      }
+    },
     "In memory" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -942,6 +975,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peerwerk öffnen"
+          }
+        }
+      }
+    },
+    "Open System Settings…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen…"
           }
         }
       }
@@ -1227,6 +1271,28 @@
         }
       }
     },
+    "Saving continues after approval. Stop waiting to keep editing this draft." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach der Zustimmung geht das Speichern weiter. Beende das Warten, um den Entwurf weiter zu bearbeiten."
+          }
+        }
+      }
+    },
+    "Saving… Check for a VPN permission prompt from macOS." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichern … Achte auf eine mögliche VPN-Anfrage von macOS."
+          }
+        }
+      }
+    },
     "Seconds (optional)" : {
       "localizations" : {
         "de" : {
@@ -1304,6 +1370,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starte diesen Tunnel in Peerwerk."
+          }
+        }
+      }
+    },
+    "Stop Waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten beenden"
           }
         }
       }
@@ -1510,6 +1587,17 @@
         }
       }
     },
+    "View Network Extension Request…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage zur Netzwerkerweiterung anzeigen…"
+          }
+        }
+      }
+    },
     "View Tunnel Error…" : {
       "localizations" : {
         "de" : {
@@ -1606,6 +1694,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peerwerk · Peer nicht erreichbar"
+          }
+        }
+      }
+    },
+    "Waiting for your approval" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf deine Zustimmung"
           }
         }
       }

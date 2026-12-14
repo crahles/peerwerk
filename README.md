@@ -110,6 +110,8 @@ The `PeerwerkDirect` scheme embeds a system extension for [Developer ID distribu
 
 Extract the ZIP on a clean Mac and move **Peerwerk.app** to **Applications** before opening it. Saving or starting a tunnel requests activation of the system extension. Allow the extension and the VPN configuration when macOS prompts. Start connections from Peerwerk, including its menu bar or launch preference. The system extension runs outside the user’s Keychain context and needs the app to supply the configuration on each start. Starting directly from System Settings or via an on-demand rule cannot supply it.
 
+If you dismiss the extension prompt, choose **Open System Settings** in the editor. On macOS 15 or later, go to **General → Login Items & Extensions** and enable Peerwerk’s network extension. On macOS 14, use **Privacy & Security**. Approval resumes the pending save. **Stop Waiting** or Escape returns you to the unsaved draft. After two minutes the editor also stops waiting automatically. If you approve the extension later, click **Save** again.
+
 Exercise a disposable tunnel, verify the handshake and routing, test reconnection, and check extension replacement after an update. Review [the release checklist](APP_REVIEW.md) before publishing. Notarization checks the submitted software and does not verify VPN operation or resolve export obligations.
 
 ## Troubleshooting

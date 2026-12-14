@@ -67,19 +67,15 @@ struct Editor: View {
                 Text(language.text(PrivacyPolicyView.summary) + " " + language.text("Saving adds a macOS VPN configuration and stores keys in Keychain."))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 #endif
-                HStack {
-                    Spacer()
-                    Button(language.text("Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
-                    Button(language.text("Save")) {
-                        profile.name = profile.name.trimmed
-                        saving = true
-                        Task {
-                            do { try await store.save(profile); dismiss() }
-                            catch { self.error = error.localizedDescription }
-                            saving = false
-                        }
-                    }.primaryAction().keyboardShortcut(.defaultAction)
-                }.disabled(saving)
+                #if DIRECT_DISTRIBUTION
+                if saving {
+                    ExtensionApprovalView(activation: store.activation, saving: true)
+                } else {
+                    editorButtons
+                }
+                #else
+                editorButtons
+                #endif
             }.padding()
         }
         .frame(width: 605, height: 615)
@@ -88,6 +84,30 @@ struct Editor: View {
             Button(language.text("Generate"), role: .destructive) { profile.privateKey = Profile.new().privateKey }
             Button(language.text("Cancel"), role: .cancel) {}
         } message: { Text(language.text("You’ll need to update the public key on the other end of the tunnel.")) }
+    }
+
+    private var editorButtons: some View {
+        HStack {
+            Spacer()
+            Button(language.text("Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
+            Button(language.text("Save")) {
+                guard !saving else { return }
+                error = nil
+                profile.name = profile.name.trimmed
+                saving = true
+                Task {
+                    defer { saving = false }
+                    do {
+                        try await store.save(profile)
+                        dismiss()
+                    } catch is CancellationError {
+                        // Only the pending operation ended. Keep the draft in this sheet.
+                    } catch {
+                        self.error = error.localizedDescription
+                    }
+                }
+            }.primaryAction().keyboardShortcut(.defaultAction)
+        }.disabled(saving)
     }
 }
 

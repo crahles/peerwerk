@@ -24,6 +24,7 @@ The [App Store Compliance Playbook](https://github.com/mjmirza/app-store-complia
 ## Direct distribution checks
 
 - [ ] Use the Developer ID scheme and verify the downloaded ZIP on a clean Mac. Check the stapled ticket, Gatekeeper, signing team, correct embedded system extension and absence of developer-only entitlements.
+- [ ] Dismiss the first extension prompt. Check the in-editor Settings shortcut in English and German. Stop waiting with Escape, confirm the draft remains editable and verify that late approval does not save it. Repeat with the two-minute timeout, then retry Save and approve the VPN prompt.
 - [ ] Test activation, approval, denial and replacement from Applications. Verify that only Peerwerk-initiated starts can pass the profile through NetworkExtension, that missing or stale options fail closed and that no credentials appear in preferences or diagnostics. Test after logout, restart and switching users.
 - [ ] Confirm the signing identity is appropriate for public distribution. Only the verified ZIP and checksum are intended for release.
 

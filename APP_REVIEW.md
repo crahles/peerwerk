@@ -21,6 +21,12 @@ The [App Store Compliance Playbook](https://github.com/mjmirza/app-store-complia
 - [ ] Review upstream changes and licensing. Test on current and oldest supported macOS, both architectures, keyboard-only navigation, VoiceOver, increased contrast and dark mode. The guard’s mobile haptics suggestion is not a macOS requirement.
 - [ ] Supply real screenshots, an accurate age rating, support URL and review instructions. Provide a disposable working test tunnel privately to App Review with a reachable test destination, revoke it afterward and keep all credentials out of source control. No app login is required.
 
+## Direct distribution checks
+
+- [ ] Use the Developer ID scheme and verify the downloaded ZIP on a clean Mac. Check the stapled ticket, Gatekeeper, signing team, correct embedded system extension and absence of developer-only entitlements.
+- [ ] Test activation, approval, denial and replacement from Applications. Verify that only Peerwerk-initiated starts can pass the profile through NetworkExtension, that missing or stale options fail closed and that no credentials appear in preferences or diagnostics. Test after logout, restart and switching users.
+- [ ] Confirm the signing identity is appropriate for public distribution. Only the verified ZIP and checksum are intended for release.
+
 ## Signed acceptance checks
 
 - [ ] With Connect on Launch off, enable Launch at Login, sign out and back in, and verify background launch without a new VPN connection. Confirm disabling the item in System Settings updates Peerwerk. Remove the login item and check that hiding and restoring the Dock icon works independently.

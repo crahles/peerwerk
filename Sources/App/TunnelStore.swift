@@ -24,7 +24,18 @@ final class TunnelStore: ObservableObject {
     private var pendingLaunchID: UUID?
     private var managers: [UUID: NETunnelProviderManager] = [:]
     private var subscriptions = Set<AnyCancellable>()
+    #if DIRECT_DISTRIBUTION
+    private let activation = SystemTunnelActivation()
+    private var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".SystemTunnel" }
+
+    private func activateProvider() async throws {
+        try await activation.activate(providerID) { [weak self] in
+            self?.problem = AppLanguage.current.text("Allow the Peerwerk network extension in System Settings to continue.")
+        }
+    }
+    #else
     private var providerID: String { (Bundle.main.bundleIdentifier ?? "") + ".Tunnel" }
+    #endif
     var selected: Profile? { profiles.first { $0.id == selection } }
 
     init(defaults: UserDefaults = .standard) {
@@ -184,6 +195,9 @@ final class TunnelStore: ObservableObject {
         let config = try profile.configuration()
         endSession(profile.id)
         #if !EDITOR_ONLY
+        #if DIRECT_DISTRIBUTION
+        try await activateProvider()
+        #endif
         let manager = managers[profile.id] ?? NETunnelProviderManager()
         let oldProtocol = manager.protocolConfiguration as? NETunnelProviderProtocol
         let oldName = manager.localizedDescription
@@ -255,6 +269,9 @@ final class TunnelStore: ObservableObject {
                     (launchTunnelID == id && managers.values.allSatisfy { $0.connection.status.isIdle }))
             }
             do {
+                #if DIRECT_DISTRIBUTION
+                try await activateProvider()
+                #endif
                 try await manager.loadFromPreferences()
                 guard canStart() else { return }
                 if !manager.isEnabled {
@@ -263,9 +280,25 @@ final class TunnelStore: ObservableObject {
                     try await manager.loadFromPreferences()
                 }
                 guard canStart() else { return }
-                try manager.connection.startVPNTunnel()
+                try start(manager)
             } catch { problem = error.localizedDescription }
         }
+    }
+
+    private func start(_ manager: NETunnelProviderManager) throws {
+        #if DIRECT_DISTRIBUTION
+        // The system extension runs outside the user's Keychain context. Pass
+        // the profile to NetworkExtension only for this start, never in preferences.
+        guard let session = manager.connection as? NETunnelProviderSession,
+              let proto = manager.protocolConfiguration as? NETunnelProviderProtocol,
+              proto.providerBundleIdentifier == providerID,
+              let ref = proto.providerConfiguration?["reference"] as? String else {
+            throw ProfileError("The Keychain reference is missing.")
+        }
+        try session.startTunnel(options: try TunnelStart.options(reference: ref, configuration: Vault.load(ref)))
+        #else
+        try manager.connection.startVPNTunnel()
+        #endif
     }
 
     private func updateStatus(_ notification: Notification) {
@@ -336,7 +369,11 @@ final class TunnelStore: ObservableObject {
                 return
             }
             do {
-                try manager.connection.startVPNTunnel()
+                #if DIRECT_DISTRIBUTION
+                try await self.activateProvider()
+                guard self.canReconnect(id), !Task.isCancelled else { return }
+                #endif
+                try self.start(manager)
             } catch {
                 self.scheduleReconnect(id, after: error)
             }

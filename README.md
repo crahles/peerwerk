@@ -2,7 +2,7 @@
 
 A native macOS app for managing your own WireGuard tunnels. Import a configuration, connect from the menu bar, and see when your peers last responded. Peerwerk uses SwiftUI, Apple’s Network Extension framework and WireGuardKit with wireguard-go. It runs on macOS 14 or later and includes English and German.
 
-**Development status** · This repository contains source code. There is no notarized VPN download. Bring your own WireGuard server or configuration. Peerwerk provides no servers, accounts or subscription.
+**Development status** · This repository contains source code. No binary is published here. The direct distribution workflow below produces a local ZIP after Apple approves the build. Bring your own WireGuard server or configuration. Peerwerk provides no servers, accounts or subscription.
 
 | What you want to do | What you need | Start here |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Run the build commands below from the repository root. No Homebrew utilities, se
 
 ## Privacy and security
 
-- The VPN app keeps configurations in a device-only Keychain group shared with its packet tunnel. macOS stores the tunnel name, identifier and a reference. Removing a tunnel in Peerwerk removes its saved configuration. Source files and exports remain on disk until you delete them.
+- The VPN app saves configurations in the device-only Keychain. The development app extension shares the Keychain group. For direct distribution, the app reads the selected configuration and passes it to the system extension through NetworkExtension at each start. macOS stores the tunnel name, identifier and a reference. Removing a tunnel in Peerwerk removes its saved configuration. Source files and exports remain on disk until you delete them.
 - Private keys and preshared keys appear in plaintext in exported files. Keep them out of source control, bug reports, screenshots and shared folders. If a key leaks, replace it and update the peer.
 - No analytics, app accounts or remote diagnostics. Your peers and DNS servers can observe the traffic you route through them. Optional recovery sends WireGuard handshakes to known endpoints.
 - **There is no kill switch.** Review allowed IPs, DNS and both address families. Traffic may use the normal network during an outage.
@@ -97,9 +97,20 @@ After Xcode creates the profiles, run `Scripts/development.sh` to build and veri
 
 ## Direct distribution
 
-The VPN target embeds a packet tunnel app extension for development and Mac App Store distribution. [Apple TN3134](https://developer.apple.com/documentation/technotes/tn3134-network-extension-provider-deployment) requires a **system extension** for direct Developer ID distribution of a macOS packet tunnel.
+The `PeerwerkDirect` scheme embeds a system extension for [Developer ID distribution](https://developer.apple.com/documentation/technotes/tn3134-network-extension-provider-deployment). The regular `Peerwerk` scheme keeps its packet tunnel app extension for development and Mac App Store builds. Both use the same host bundle ID. Install one variant at a time. The variants use different provider IDs and do not automatically migrate tunnels. Keep a secure backup before switching.
 
-A future GitHub binary release needs a system extension target, host activation via SystemExtensions, [Developer ID entitlements and profiles](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.networkextension), and a review of Keychain access in the system context. Sign with Developer ID Application, enable the hardened runtime, timestamp the signatures, [notarize the release and staple its ticket](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow). Test the downloaded artifact on a clean Mac. First-open, system extension and VPN consent prompts can still appear.
+### Build a notarized ZIP
+
+1. Configure signing as described above. Use an existing [Apple Developer Program membership](https://developer.apple.com/programs/) with Developer ID signing privileges. Xcode must be signed in and allowed to provision the host and its `.SystemTunnel` extension. Increment `CURRENT_PROJECT_VERSION` for each release so macOS can identify extension updates.
+2. Run `Scripts/distribute.sh submit` on your Mac. This prepares the dependencies, creates a universal archive and sends a Developer ID build to Apple for [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). Xcode manages signing and authentication, including [cloud-managed certificates](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/) when available. No signing key or password belongs in this repository.
+3. Keep the printed working directory and archive. Run the exact `Scripts/distribute.sh finish` command printed by the first step. If Xcode reports that Apple is still processing the archive, repeat **finish** later. Resubmitting creates a different archive.
+4. The script checks Developer ID signatures, timestamps, hardened runtime, [packet tunnel entitlements](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.networkextension), CPU architectures, the stapled ticket and Gatekeeper. It unpacks and checks the ZIP before writing the ZIP and SHA-256 checksum to `dist/`. The script never uploads to GitHub. Keep the archive, provisioning files and distribution logs private. Signing identifies the developer on the distributed app.
+
+### Test before publishing
+
+Extract the ZIP on a clean Mac and move **Peerwerk.app** to **Applications** before opening it. Saving or starting a tunnel requests activation of the system extension. Allow the extension and the VPN configuration when macOS prompts. Start connections from Peerwerk, including its menu bar or launch preference. The system extension runs outside the user’s Keychain context and needs the app to supply the configuration on each start. Starting directly from System Settings or via an on-demand rule cannot supply it.
+
+Exercise a disposable tunnel, verify the handshake and routing, test reconnection, and check extension replacement after an update. Review [the release checklist](APP_REVIEW.md) before publishing. Notarization checks the submitted software and does not verify VPN operation or resolve export obligations.
 
 ## Troubleshooting
 

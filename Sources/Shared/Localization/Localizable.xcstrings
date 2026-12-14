@@ -151,6 +151,17 @@
         }
       }
     },
+    "Allow the Peerwerk network extension in System Settings to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube die Peerwerk-Netzwerkerweiterung in den Systemeinstellungen, um fortzufahren."
+          }
+        }
+      }
+    },
     "Allowed IPs" : {
       "localizations" : {
         "de" : {
@@ -844,6 +855,17 @@
         }
       }
     },
+    "Move Peerwerk to Applications and open it there to enable the VPN." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschiebe Peerwerk in den Ordner „Programme“ und öffne es dort, um das VPN zu aktivieren."
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "de" : {
@@ -1164,6 +1186,17 @@
         }
       }
     },
+    "Restart your Mac to finish installing the Peerwerk extension." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte deinen Mac neu, um die Installation der Peerwerk-Erweiterung abzuschließen."
+          }
+        }
+      }
+    },
     "Retrying the WireGuard handshake…" : {
       "localizations" : {
         "de" : {
@@ -1264,12 +1297,34 @@
         }
       }
     },
+    "Start this tunnel from Peerwerk." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte diesen Tunnel in Peerwerk."
+          }
+        }
+      }
+    },
     "System default" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Systemstandard"
+          }
+        }
+      }
+    },
+    "System extension activation is in progress." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Systemerweiterung wird gerade aktiviert."
           }
         }
       }

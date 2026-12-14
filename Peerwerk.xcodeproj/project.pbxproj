@@ -74,7 +74,7 @@
 		};
 		FBDC4F23F93125BBEEAE800C = {
 			isa = PBXGroup;
-			children = (BE7E1D0445B8638E9F94D853, F7AFBFF4C545F4F488971BC5, );
+			children = (BE7E1D0445B8638E9F94D853, F7AFBFF4C545F4F488971BC5, 1234FB499DE3BACCAB1CEBF4, B0F9DF41E874288D59DF1A6A, );
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -275,6 +275,183 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		1234FB499DE3BACCAB1CEBF4 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			path = "Peerwerk.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B0F9DF41E874288D59DF1A6A = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.system-extension";
+			path = "SystemTunnel.systemextension";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A0DF960F84104BC96AEB5560 = {
+			isa = XCSwiftPackageProductDependency;
+			package = B17EB192F8D22D50442F606B;
+			productName = WireGuardKit;
+		};
+		26B566A749A6472ACA78D967 = {
+			isa = PBXBuildFile;
+			productRef = A0DF960F84104BC96AEB5560;
+		};
+		0005972562829FE393F4977F = {
+			isa = PBXBuildFile;
+			fileRef = B0F9DF41E874288D59DF1A6A;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy, );
+			};
+		};
+		2EA1BF8882F5A01814A7DEC3 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (0005972562829FE393F4977F, );
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30B3F3ED7D9D4569EB480C98 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = B0F7911890D8ABA79D1D3746;
+			remoteInfo = SystemTunnel;
+		};
+		07E9986A28B584E25A91B89C = {
+			isa = PBXTargetDependency;
+			target = B0F7911890D8ABA79D1D3746;
+			targetProxy = 30B3F3ED7D9D4569EB480C98;
+		};
+		F94434028E3FD0251562B2F1 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E554DAD8FAAE5937501A90C6 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		098DCAD24FA7AA301704E40F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0E6282FA1E446F5EBFC77B79 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Peerwerk";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DISTRIBUTION";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEERWERK_ID)";
+				CODE_SIGN_ENTITLEMENTS = "Config/Direct.entitlements";
+				INFOPLIST_FILE = "Config/Peerwerk.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+			};
+			name = Debug;
+		};
+		F6C332F90F18527A24F462DF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Peerwerk";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DISTRIBUTION";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEERWERK_ID)";
+				CODE_SIGN_ENTITLEMENTS = "Config/Direct.entitlements";
+				INFOPLIST_FILE = "Config/Peerwerk.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+			};
+			name = Release;
+		};
+		0D8A81970E5F7C60691D8495 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (0E6282FA1E446F5EBFC77B79, F6C332F90F18527A24F462DF, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		29ED08EE8FFC76346A9EE32E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D8A81970E5F7C60691D8495;
+			buildPhases = (F94434028E3FD0251562B2F1, E554DAD8FAAE5937501A90C6, 098DCAD24FA7AA301704E40F, 2EA1BF8882F5A01814A7DEC3, );
+			buildRules = ();
+			dependencies = (07E9986A28B584E25A91B89C, );
+			fileSystemSynchronizedGroups = (A8A0F44B9CEAF295BBABD8BA, F8F8BCE48EF31836FC890D17, 26B381470FCFAB2BDDA8A0ED, );
+			name = PeerwerkDirect;
+			packageProductDependencies = ();
+			productName = Peerwerk;
+			productReference = 1234FB499DE3BACCAB1CEBF4;
+			productType = "com.apple.product-type.application";
+		};
+		FD3D22B4AC8D36FE93B33434 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC8B0454627AA7685A8298A0 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (26B566A749A6472ACA78D967, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38C55365E7CE4296909E0E17 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFCB437042EEC5B203849924 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DISTRIBUTION";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEERWERK_ID).SystemTunnel";
+				CODE_SIGN_ENTITLEMENTS = "Config/SystemTunnel.entitlements";
+				INFOPLIST_FILE = "Config/SystemTunnel.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+				SKIP_INSTALL = YES;
+				PRODUCT_MODULE_NAME = SystemTunnel;
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/.deps", );
+			};
+			name = Debug;
+		};
+		2E9A487F7CE94FC28E32AD72 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DISTRIBUTION";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEERWERK_ID).SystemTunnel";
+				CODE_SIGN_ENTITLEMENTS = "Config/SystemTunnel.entitlements";
+				INFOPLIST_FILE = "Config/SystemTunnel.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+				SKIP_INSTALL = YES;
+				PRODUCT_MODULE_NAME = SystemTunnel;
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/.deps", );
+			};
+			name = Release;
+		};
+		2406E0580B2210B9AA824042 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DFCB437042EEC5B203849924, 2E9A487F7CE94FC28E32AD72, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0F7911890D8ABA79D1D3746 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2406E0580B2210B9AA824042;
+			buildPhases = (FD3D22B4AC8D36FE93B33434, CC8B0454627AA7685A8298A0, 38C55365E7CE4296909E0E17, );
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (F8F8BCE48EF31836FC890D17, 9D683B0CAB2A6329569570A6, 3251C1BE9A654735FEEE9D4D, );
+			name = SystemTunnel;
+			packageProductDependencies = (A0DF960F84104BC96AEB5560, );
+			productName = SystemTunnel;
+			productReference = B0F9DF41E874288D59DF1A6A;
+			productType = "com.apple.product-type.system-extension";
+		};
 		98F54143AB4E86B28C3AFEE0 = {
 			isa = PBXProject;
 			attributes = {
@@ -289,7 +466,7 @@
 			productRefGroup = FBDC4F23F93125BBEEAE800C;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (25CC47476CB8CFDDE0193DBA, 6477FA501011797B604698D9, );
+			targets = (25CC47476CB8CFDDE0193DBA, 6477FA501011797B604698D9, 29ED08EE8FFC76346A9EE32E, B0F7911890D8ABA79D1D3746, );
 		};
 	};
 	rootObject = 98F54143AB4E86B28C3AFEE0;

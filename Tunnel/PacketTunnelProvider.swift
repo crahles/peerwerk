@@ -13,7 +13,12 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                   let reference = proto.providerConfiguration?["reference"] as? String else {
                 throw ProfileError("Missing tunnel reference.")
             }
-            let profile = try Profile.parse(Vault.load(reference), name: "Peerwerk")
+            #if DIRECT_DISTRIBUTION
+            let configuration = try TunnelStart.configuration(options, reference: reference)
+            #else
+            let configuration = try Vault.load(reference)
+            #endif
+            let profile = try Profile.parse(configuration, name: "Peerwerk")
             adapter.start(tunnelConfiguration: try profile.tunnel()) { error in
                 self.health = PeerHealth()
                 completionHandler(error)

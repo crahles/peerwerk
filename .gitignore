@@ -1,0 +1,38 @@
+# Local build products and development tools
+.build/
+.deps/
+.swiftpm/
+DerivedData/
+xcuserdata/
+.DS_Store
+dist/
+*.xcarchive/
+*.app/
+*.dSYM/
+*.dmg
+*.pkg
+*.zip
+*.bundle
+
+# Local signing, authentication and private configuration
+Config/Local*.xcconfig
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.key
+*.pem
+*.cer
+*.crt
+*.csr
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+
+# WireGuard imports, exports and backups can contain plaintext keys
+*.[cC][oO][nN][fF]
+*.[cC][oO][nN][fF].*
+*.wg
+*.wgquick
+*.log

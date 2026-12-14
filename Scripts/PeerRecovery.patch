@@ -1,0 +1,34 @@
+--- a/Sources/WireGuardKitGo/wireguard.h
++++ b/Sources/WireGuardKitGo/wireguard.h
+@@ -18,2 +18,3 @@
+ extern char *wgGetConfig(int handle);
++extern void wgRequestHandshake(int handle, const char *publicKey);
+ extern void wgBumpSockets(int handle);
+--- a/Sources/WireGuardKit/WireGuardAdapter.swift
++++ b/Sources/WireGuardKit/WireGuardAdapter.swift
+@@ -168,2 +168,25 @@
+                 completionHandler(nil)
++            }
++        }
++    }
++
++    /// Re-establish one peer without replacing routes, keys or other peers.
++    public func requestHandshake(for key: String, refreshEndpoint: Bool) {
++        workQueue.async {
++            guard case .started(let handle, let settings) = self.state,
++                  let peer = settings.tunnelConfiguration.peers.first(where: { $0.publicKey.hexKey == key }) else { return }
++            guard refreshEndpoint, let endpoint = peer.endpoint else {
++                wgRequestHandshake(handle, key)
++                return
++            }
++            // DNS may block during an outage. Keep stop and status requests responsive.
++            DispatchQueue.global(qos: .utility).async {
++                let result = DNSResolver.resolveSync(endpoints: [endpoint])[0]
++                self.workQueue.async {
++                    guard case .started(_, let current) = self.state, current === settings else { return }
++                    if case .success(let address) = result {
++                        _ = wgSetConfig(handle, "public_key=\(key)\nendpoint=\(address.stringRepresentation)\n")
++                    }
++                    wgRequestHandshake(handle, key)
++                }
+             }

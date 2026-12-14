@@ -1,0 +1,4 @@
+// Copy to Config/Local.xcconfig and replace both values with your own.
+// Xcode derives the packet tunnel ID and shared Keychain group from this ID.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+PEERWERK_ID = com.example.Peerwerk

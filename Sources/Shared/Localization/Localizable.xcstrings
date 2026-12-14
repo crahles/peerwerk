@@ -1,0 +1,1630 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ received" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ empfangen"
+          }
+        }
+      }
+    },
+    "%@ sent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gesendet"
+          }
+        }
+      }
+    },
+    "%lld peers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Peers"
+          }
+        }
+      }
+    },
+    "1 peer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Peer"
+          }
+        }
+      }
+    },
+    "10.0.0.0/8, fd00::/8" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10.0.0.0/8, fd00::/8"
+          }
+        }
+      }
+    },
+    "10.0.0.2/32, fd00::2/128" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10.0.0.2/32, fd00::2/128"
+          }
+        }
+      }
+    },
+    "192.0.2.1:51820" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192.0.2.1:51820"
+          }
+        }
+      }
+    },
+    "A saved tunnel could not be opened. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein gespeicherter Tunnel konnte nicht geöffnet werden. %@"
+          }
+        }
+      }
+    },
+    "A tunnel with that name already exists." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Tunnel mit diesem Namen ist bereits vorhanden."
+          }
+        }
+      }
+    },
+    "Add Peer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a tunnel in Peerwerk to connect automatically." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge in Peerwerk einen Tunnel hinzu, um ihn automatisch zu verbinden."
+          }
+        }
+      }
+    },
+    "Add at least one peer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge mindestens einen Peer hinzu."
+          }
+        }
+      }
+    },
+    "Add your first tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersten Tunnel hinzufügen"
+          }
+        }
+      }
+    },
+    "Addresses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen"
+          }
+        }
+      }
+    },
+    "Allowed IPs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaubte IP-Adressen"
+          }
+        }
+      }
+    },
+    "Anyone with the exported file can use this tunnel’s credentials." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer Zugriff auf die exportierte Datei hat, kann die Zugangsdaten dieses Tunnels verwenden."
+          }
+        }
+      }
+    },
+    "Approval required" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genehmigung erforderlich"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel connection to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit %@ abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel reconnect to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneuten Verbindungsversuch mit %@ abbrechen"
+          }
+        }
+      }
+    },
+    "Check the DNS server addresses and search domains." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe die DNS-Serveradressen und Suchdomains."
+          }
+        }
+      }
+    },
+    "Check the allowed IPs for peer %lld. Use addresses or CIDR ranges." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe die erlaubten IP-Adressen für Peer %lld. Verwende Adressen oder CIDR-Bereiche."
+          }
+        }
+      }
+    },
+    "Choose a UTF-8 WireGuard configuration file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine UTF-8-codierte WireGuard-Konfigurationsdatei."
+          }
+        }
+      }
+    },
+    "Choose a text configuration up to 256 KB." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine Konfigurationsdatei im Textformat mit höchstens 256 KB."
+          }
+        }
+      }
+    },
+    "Choose a tunnel in the sidebar or add a new one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Tunnel in der Seitenleiste aus oder füge einen neuen hinzu."
+          }
+        }
+      }
+    },
+    "Configured" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingerichtet"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connect %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit %@ verbinden"
+          }
+        }
+      }
+    },
+    "Connect on Launch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Start verbinden"
+          }
+        }
+      }
+    },
+    "Connect once when Peerwerk starts, including at login. An active Peerwerk tunnel stays connected." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk verbindet sich beim Start einmalig, auch bei der Anmeldung. Ein bereits aktiver Peerwerk-Tunnel bleibt verbunden."
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Connecting sends traffic according to the allowed IPs and DNS settings you choose. A tunnel can stay active after you quit. Disconnect in Peerwerk or System Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei einer Verbindung wird der Datenverkehr gemäß deinen erlaubten IP-Adressen und DNS-Einstellungen geleitet. Ein Tunnel kann nach dem Beenden von Peerwerk aktiv bleiben. Trenne die Verbindung in Peerwerk oder in den Systemeinstellungen."
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird hergestellt…"
+          }
+        }
+      }
+    },
+    "Connection changing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungsstatus ändert sich"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        }
+      }
+    },
+    "Copy Public Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentlichen Schlüssel kopieren"
+          }
+        }
+      }
+    },
+    "Copy public key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentlichen Schlüssel kopieren"
+          }
+        }
+      }
+    },
+    "Could not create a private export file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Exportdatei konnte nicht mit geschützten Zugriffsrechten erstellt werden."
+          }
+        }
+      }
+    },
+    "Couldn’t change Launch at Login. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Bei der Anmeldung öffnen“ konnte nicht geändert werden. %@"
+          }
+        }
+      }
+    },
+    "DNS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trennen"
+          }
+        }
+      }
+    },
+    "Disconnect %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit %@ trennen"
+          }
+        }
+      }
+    },
+    "Disconnect %@ (reconnecting)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit %@ trennen (erneuter Verbindungsversuch)"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getrennt"
+          }
+        }
+      }
+    },
+    "Disconnecting %@…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit %@ wird getrennt…"
+          }
+        }
+      }
+    },
+    "Disconnecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird getrennt…"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel bearbeiten"
+          }
+        }
+      }
+    },
+    "Editor only · Export this tunnel before quitting to keep it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Editor · Exportiere diesen Tunnel vor dem Beenden, um ihn zu behalten."
+          }
+        }
+      }
+    },
+    "Editor only · Export your tunnels before quitting to keep them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Editor · Exportiere deine Tunnel vor dem Beenden, um sie zu behalten."
+          }
+        }
+      }
+    },
+    "Endpoint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endpunkt"
+          }
+        }
+      }
+    },
+    "Enter a valid WireGuard private key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib einen gültigen privaten WireGuard-Schlüssel ein."
+          }
+        }
+      }
+    },
+    "Enter an interface address such as 10.0.0.2/32." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine Schnittstellenadresse wie 10.0.0.2/32 ein."
+          }
+        }
+      }
+    },
+    "Export" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren"
+          }
+        }
+      }
+    },
+    "Export Configuration…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfiguration exportieren…"
+          }
+        }
+      }
+    },
+    "Export private keys?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Schlüssel exportieren?"
+          }
+        }
+      }
+    },
+    "Export…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren…"
+          }
+        }
+      }
+    },
+    "Generate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erzeugen"
+          }
+        }
+      }
+    },
+    "Hide Dock Icon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock-Symbol ausblenden"
+          }
+        }
+      }
+    },
+    "Import" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren"
+          }
+        }
+      }
+    },
+    "Import Configuration…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfiguration importieren…"
+          }
+        }
+      }
+    },
+    "Import a WireGuard .conf file or start with a new key pair." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importiere eine WireGuard-Datei (.conf) oder erstelle ein neues Schlüsselpaar."
+          }
+        }
+      }
+    },
+    "Imported files stay where you saved them. Exported files contain unencrypted keys. You control and delete these files separately." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importierte Dateien bleiben an ihrem Speicherort. Exportierte Dateien enthalten unverschlüsselte Schlüssel. Du verwaltest und löschst diese Dateien selbst."
+          }
+        }
+      }
+    },
+    "In memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Arbeitsspeicher"
+          }
+        }
+      }
+    },
+    "Interface" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnittstelle"
+          }
+        }
+      }
+    },
+    "Keepalive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepalive"
+          }
+        }
+      }
+    },
+    "Keychain error %d. Check device access and signing permissions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüsselbundfehler %d. Überprüfe die Zugriffsrechte auf diesem Mac und die Signaturberechtigungen."
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        }
+      }
+    },
+    "Latest handshake" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Handshake"
+          }
+        }
+      }
+    },
+    "Launch at Login" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der Anmeldung öffnen"
+          }
+        }
+      }
+    },
+    "Learn from peer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vom Peer übernehmen"
+          }
+        }
+      }
+    },
+    "Line %lld contains an unsupported setting. Shell commands and custom routing tables aren’t supported." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld enthält eine nicht unterstützte Einstellung. Shell-Befehle und eigene Routingtabellen werden nicht unterstützt."
+          }
+        }
+      }
+    },
+    "Line %lld has an empty value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Zeile %lld fehlt ein Wert."
+          }
+        }
+      }
+    },
+    "Line %lld must be a section header or a setting inside a section." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld muss eine Abschnittsüberschrift oder eine Einstellung innerhalb eines Abschnitts enthalten."
+          }
+        }
+      }
+    },
+    "Line %lld repeats a setting in the same section." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld wiederholt eine Einstellung im selben Abschnitt."
+          }
+        }
+      }
+    },
+    "Listen port" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokaler Port"
+          }
+        }
+      }
+    },
+    "Loading tunnels…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel werden geladen…"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen…"
+          }
+        }
+      }
+    },
+    "MTU" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MTU"
+          }
+        }
+      }
+    },
+    "Missing tunnel reference." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verweis auf den Tunnel fehlt."
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "New Tunnel…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Tunnel…"
+          }
+        }
+      }
+    },
+    "No tunnels yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Tunnel"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "Office" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büro"
+          }
+        }
+      }
+    },
+    "Open Login Items…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldeobjekte öffnen…"
+          }
+        }
+      }
+    },
+    "Open Peerwerk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk öffnen"
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "Peer %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer %lld"
+          }
+        }
+      }
+    },
+    "Peer %lld has an invalid preshared key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vorab geteilte Schlüssel für Peer %lld ist ungültig."
+          }
+        }
+      }
+    },
+    "Peer %lld needs a host and port such as 192.0.2.1:51820 or [::1]:51820." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib für Peer %lld einen Host und Port an, etwa 192.0.2.1:51820 oder [::1]:51820."
+          }
+        }
+      }
+    },
+    "Peer %lld needs a keepalive interval from 0 to 65535 seconds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Keepalive-Intervall für Peer %lld muss zwischen 0 und 65535 Sekunden liegen."
+          }
+        }
+      }
+    },
+    "Peer %lld needs a valid, unique public key different from this interface’s key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer %lld benötigt einen gültigen, eindeutigen öffentlichen Schlüssel, der sich vom Schlüssel dieser Schnittstelle unterscheidet."
+          }
+        }
+      }
+    },
+    "Peer unreachable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer nicht erreichbar"
+          }
+        }
+      }
+    },
+    "Peer unreachable · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer nicht erreichbar · %@"
+          }
+        }
+      }
+    },
+    "Peer’s base64 key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base64-Schlüssel des Peers"
+          }
+        }
+      }
+    },
+    "Preshared key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorab geteilter Schlüssel"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        }
+      }
+    },
+    "Private key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privater Schlüssel"
+          }
+        }
+      }
+    },
+    "Public key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentlicher Schlüssel"
+          }
+        }
+      }
+    },
+    "Quit Peerwerk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk beenden"
+          }
+        }
+      }
+    },
+    "Reconnect on Drop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Abbruch erneut verbinden"
+          }
+        }
+      }
+    },
+    "Reconnect pending" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Versuch geplant"
+          }
+        }
+      }
+    },
+    "Reconnecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird erneut hergestellt…"
+          }
+        }
+      }
+    },
+    "Recover Unreachable Peers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unerreichbare Peers erneut verbinden"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen?"
+          }
+        }
+      }
+    },
+    "Remove Login Item" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldeobjekt entfernen"
+          }
+        }
+      }
+    },
+    "Remove Peer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer entfernen"
+          }
+        }
+      }
+    },
+    "Remove Tunnel…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel entfernen…"
+          }
+        }
+      }
+    },
+    "Replace the private key?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privaten Schlüssel ersetzen?"
+          }
+        }
+      }
+    },
+    "Retrying the WireGuard handshake…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard-Handshake wird erneut versucht…"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Saving adds a macOS VPN configuration and stores keys in Keychain." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Sichern wird eine VPN-Konfiguration in macOS angelegt. Die Schlüssel werden im Schlüsselbund gespeichert."
+          }
+        }
+      }
+    },
+    "Seconds (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekunden (optional)"
+          }
+        }
+      }
+    },
+    "Select a regular configuration file up to 256 KB." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine reguläre Konfigurationsdatei mit höchstens 256 KB."
+          }
+        }
+      }
+    },
+    "Select a tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel auswählen"
+          }
+        }
+      }
+    },
+    "Servers and search domains (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server und Suchdomains (optional)"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen…"
+          }
+        }
+      }
+    },
+    "Start Peerwerk in the background when you sign in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk bei der Anmeldung im Hintergrund starten."
+          }
+        }
+      }
+    },
+    "System default" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemstandard"
+          }
+        }
+      }
+    },
+    "The Keychain reference is missing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verweis auf den Schlüsselbund fehlt."
+          }
+        }
+      }
+    },
+    "The configuration exceeds 256 KB." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Konfiguration ist größer als 256 KB."
+          }
+        }
+      }
+    },
+    "The developer does not collect, use, sell, or share your information with third parties. Peerwerk has no analytics, accounts, advertising, or remote logging." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Entwickler erhebt, verwendet, verkauft oder teilt keine deiner Daten mit Dritten. Peerwerk nutzt weder Analysedienste noch Konten, Werbung oder externe Protokollierung."
+          }
+        }
+      }
+    },
+    "The listen port must be between 0 and 65535." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der lokale Port muss zwischen 0 und 65535 liegen."
+          }
+        }
+      }
+    },
+    "The profile reference is invalid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Profilverweis ist ungültig."
+          }
+        }
+      }
+    },
+    "The saved profile could not be decoded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das gespeicherte Profil konnte nicht gelesen werden."
+          }
+        }
+      }
+    },
+    "The shared Keychain group is missing. Check the signing entitlements." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die gemeinsame Schlüsselbundgruppe fehlt. Überprüfe die Signaturberechtigungen."
+          }
+        }
+      }
+    },
+    "This editor keeps profiles in memory and cannot start a VPN." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Editor hält Profile nur im Arbeitsspeicher und kann kein VPN starten."
+          }
+        }
+      }
+    },
+    "This file contains private keys in plain text. Choose a secure location." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei enthält private Schlüssel im Klartext. Wähle einen sicheren Speicherort."
+          }
+        }
+      }
+    },
+    "This removes the tunnel and its keys from Peerwerk. Existing files are unchanged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tunnel und seine Schlüssel werden aus Peerwerk entfernt. Vorhandene Dateien bleiben unverändert."
+          }
+        }
+      }
+    },
+    "Traffic follows the allowed IPs above. The tunnel can stay connected after you quit Peerwerk." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Datenverkehr gelten die oben aufgeführten erlaubten IP-Adressen. Der Tunnel kann nach dem Beenden von Peerwerk verbunden bleiben."
+          }
+        }
+      }
+    },
+    "Tunnels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel"
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Unavailable tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Use a tunnel name of up to 64 characters without slashes or colons." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende einen Tunnelnamen mit höchstens 64 Zeichen ohne Schrägstriche oder Doppelpunkte."
+          }
+        }
+      }
+    },
+    "Use an MTU between 576 and 65535 or leave it blank." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine MTU zwischen 576 und 65535 ein oder lass das Feld leer."
+          }
+        }
+      }
+    },
+    "Use one line per field without comments." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende pro Feld eine Zeile ohne Kommentare."
+          }
+        }
+      }
+    },
+    "Use the shield in the menu bar to open Peerwerk, manage tunnels or return to Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über das Schild in der Menüleiste kannst du Peerwerk öffnen, Tunnel verwalten und zu den Einstellungen zurückkehren."
+          }
+        }
+      }
+    },
+    "View Tunnel Error…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnelfehler anzeigen…"
+          }
+        }
+      }
+    },
+    "Wait for the tunnel to disconnect before saving." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte, bis die Verbindung getrennt ist, bevor du den Tunnel sicherst."
+          }
+        }
+      }
+    },
+    "Waiting for a handshake" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf Handshake"
+          }
+        }
+      }
+    },
+    "Peerwerk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk"
+          }
+        }
+      }
+    },
+    "Peerwerk Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk-Einstellungen"
+          }
+        }
+      }
+    },
+    "Peerwerk collects no data. Your chosen VPN peers and DNS servers can see the traffic you route through them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk erhebt keine Daten. Die von dir gewählten VPN-Peers und DNS-Server können den über sie geleiteten Datenverkehr sehen."
+          }
+        }
+      }
+    },
+    "Peerwerk couldn’t hide its Dock icon." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk konnte das Dock-Symbol nicht ausblenden."
+          }
+        }
+      }
+    },
+    "Peerwerk stores configurations in this Mac’s Keychain. macOS stores the tunnel name and a reference. Peerwerk saves automatic connection preferences locally. Optional peer checks send handshakes to your peers. Connection counters and handshake times appear locally. Remove a tunnel to delete its saved configuration." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk speichert Konfigurationen im Schlüsselbund dieses Mac. macOS speichert den Tunnelnamen und einen Verweis. Die Einstellungen für automatische Verbindungen bleiben auf dem Mac. Optionale Prüfungen senden Handshakes an deine Peers. Datenzähler und Handshake-Zeiten werden lokal angezeigt. Entferne einen Tunnel, um seine gespeicherte Konfiguration zu löschen."
+          }
+        }
+      }
+    },
+    "Peerwerk · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk · %@"
+          }
+        }
+      }
+    },
+    "Peerwerk · Peer unreachable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peerwerk · Peer nicht erreichbar"
+          }
+        }
+      }
+    },
+    "While Peerwerk is running, retry a dropped tunnel up to five times. Disconnecting manually stops retries." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange Peerwerk läuft, versucht die App nach einem Abbruch bis zu fünfmal, den Tunnel erneut zu verbinden. Manuelles Trennen beendet die Versuche."
+          }
+        }
+      }
+    },
+    "While Peerwerk runs, send WireGuard handshakes to idle peers. If a peer stops responding, refresh its endpoint and retry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange Peerwerk läuft, sendet die App WireGuard-Handshakes an inaktive Peers. Antwortet ein Peer nicht mehr, aktualisiert Peerwerk seinen Endpunkt und versucht es erneut."
+          }
+        }
+      }
+    },
+    "WireGuard could not decode the saved configuration." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard konnte die gespeicherte Konfiguration nicht lesen."
+          }
+        }
+      }
+    },
+    "You’ll need to update the public key on the other end of the tunnel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du musst den öffentlichen Schlüssel auf der Gegenseite des Tunnels aktualisieren."
+          }
+        }
+      }
+    },
+    "macOS couldn’t change Peerwerk’s Dock visibility." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS konnte die Sichtbarkeit von Peerwerk im Dock nicht ändern."
+          }
+        }
+      }
+    },
+    "macOS needs your approval. Allow Peerwerk in System Settings to launch at login." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS benötigt deine Zustimmung. Erlaube Peerwerk in den Systemeinstellungen, sich bei der Anmeldung zu öffnen."
+          }
+        }
+      }
+    },
+    "tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

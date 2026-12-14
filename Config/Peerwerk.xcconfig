@@ -1,0 +1,12 @@
+PEERWERK_ID = com.example.Peerwerk
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_VERSION = 5.0
+CODE_SIGN_STYLE = Automatic
+ENABLE_HARDENED_RUNTIME = YES
+SDKROOT = macosx
+SUPPORTED_PLATFORMS = macosx
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Signing overrides stay on the developer’s Mac.
+#include? "Local.xcconfig"
